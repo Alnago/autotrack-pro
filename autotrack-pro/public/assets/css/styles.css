@@ -1,0 +1,366 @@
+/* ==========================================================================
+   AutoTrack Pro — Sistema de Diseño (Tema Claro / Oscuro con Bootstrap 5.3)
+   ========================================================================== */
+
+:root,
+[data-bs-theme="light"] {
+    /* Paleta de marca */
+    --brand-primary: #1e3a5f;
+    --brand-primary-hover: #152b47;
+    --brand-accent: #d97706;
+    --brand-accent-hover: #b45309;
+    --brand-accent-soft: rgba(217, 119, 6, 0.12);
+
+    /* Superficies y bordes */
+    --app-bg: #f3f6fa;
+    --app-surface: #ffffff;
+    --app-surface-subtle: #f8fafc;
+    --app-navbar-bg: rgba(255, 255, 255, 0.94);
+    --app-border: #dce3ec;
+    --app-shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05);
+    --app-shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+
+    /* Tablas y estados */
+    --table-head-bg: #eef2f7;
+    --table-head-color: #1e293b;
+    --table-hover-bg: rgba(30, 58, 95, 0.045);
+
+    /* Sobrescritura de tokens Bootstrap */
+    --bs-primary: #1e3a5f;
+    --bs-primary-rgb: 30, 58, 95;
+    --bs-body-bg: var(--app-bg);
+    --bs-body-font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --bs-font-monospace: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+[data-bs-theme="dark"] {
+    /* Paleta de marca adaptada a alto contraste en modo oscuro */
+    --brand-primary: #3b82f6;
+    --brand-primary-hover: #2563eb;
+    --brand-accent: #f59e0b;
+    --brand-accent-hover: #d97706;
+    --brand-accent-soft: rgba(245, 158, 11, 0.16);
+
+    /* Superficies y bordes */
+    --app-bg: #0f172a;
+    --app-surface: #1e293b;
+    --app-surface-subtle: #162032;
+    --app-navbar-bg: rgba(15, 23, 42, 0.94);
+    --app-border: #334155;
+    --app-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
+    --app-shadow-md: 0 12px 28px rgba(0, 0, 0, 0.42);
+
+    /* Tablas y estados */
+    --table-head-bg: #162032;
+    --table-head-color: #e2e8f0;
+    --table-hover-bg: rgba(59, 130, 246, 0.1);
+
+    /* Sobrescritura de tokens Bootstrap */
+    --bs-primary: #3b82f6;
+    --bs-primary-rgb: 59, 130, 246;
+    --bs-body-bg: var(--app-bg);
+    --bs-body-color: #e2e8f0;
+    --bs-border-color: var(--app-border);
+}
+
+/* ==========================================================================
+   Base y transiciones de tema
+   ========================================================================== */
+
+html.theme-preload *,
+html.theme-preload *::before,
+html.theme-preload *::after {
+    transition: none !important;
+}
+
+body {
+    background-color: var(--app-bg);
+    transition: background-color 0.2s ease, color 0.2s ease;
+    -webkit-font-smoothing: antialiased;
+}
+
+.skip-link {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 2000;
+    padding: 0.5rem 1rem;
+    background: var(--brand-primary);
+    color: #ffffff;
+    border-radius: 0.5rem;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.text-accent {
+    color: var(--brand-accent) !important;
+}
+
+.font-monospace-code {
+    font-family: var(--bs-font-monospace);
+    letter-spacing: 0.02em;
+}
+
+/* ==========================================================================
+   Navbar e identidad visual
+   ========================================================================== */
+
+.app-navbar {
+    background-color: var(--app-navbar-bg);
+    backdrop-filter: blur(10px);
+    border-color: var(--app-border) !important;
+    box-shadow: var(--app-shadow-sm);
+}
+
+.brand-badge {
+    width: 2.35rem;
+    height: 2.35rem;
+    border-radius: 0.65rem;
+    background: linear-gradient(135deg, var(--brand-primary), var(--brand-accent));
+    color: #ffffff;
+    font-size: 1.25rem;
+    box-shadow: 0 3px 10px rgba(30, 58, 95, 0.25);
+}
+
+.brand-title {
+    font-size: 1.05rem;
+    letter-spacing: -0.02em;
+}
+
+.brand-subtitle {
+    font-size: 0.7rem;
+    color: var(--bs-secondary-color);
+    margin-top: 2px;
+}
+
+.app-navbar .nav-link {
+    font-weight: 500;
+    border-radius: 0.5rem;
+    padding: 0.45rem 0.8rem;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.app-navbar .nav-link:hover {
+    background-color: var(--brand-accent-soft);
+    color: var(--brand-accent);
+}
+
+.app-navbar .nav-link.active {
+    background-color: var(--brand-primary);
+    color: #ffffff !important;
+}
+
+/* Botón de acento */
+.btn-accent {
+    background-color: var(--brand-accent);
+    border-color: var(--brand-accent);
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.btn-accent:hover,
+.btn-accent:focus-visible {
+    background-color: var(--brand-accent-hover);
+    border-color: var(--brand-accent-hover);
+    color: #ffffff;
+}
+
+.theme-toggle-btn {
+    border-color: var(--app-border);
+    min-width: 2.4rem;
+}
+
+/* ==========================================================================
+   Tarjetas, encabezados de página y KPIs
+   ========================================================================== */
+
+.app-card {
+    background-color: var(--app-surface);
+    border: 1px solid var(--app-border);
+    border-radius: 0.85rem;
+    box-shadow: var(--app-shadow-sm);
+}
+
+.app-card .card-header {
+    background-color: var(--app-surface-subtle);
+    border-bottom: 1px solid var(--app-border);
+    border-top-left-radius: 0.85rem;
+    border-top-right-radius: 0.85rem;
+}
+
+.page-header-banner {
+    background: var(--app-surface);
+    border: 1px solid var(--app-border);
+    border-left: 4px solid var(--brand-accent);
+    border-radius: 0.85rem;
+    padding: 1.25rem 1.5rem;
+    box-shadow: var(--app-shadow-sm);
+}
+
+.kpi-card {
+    background-color: var(--app-surface);
+    border: 1px solid var(--app-border);
+    border-radius: 0.85rem;
+    padding: 1.1rem 1.25rem;
+    box-shadow: var(--app-shadow-sm);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.kpi-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--app-shadow-md);
+}
+
+.kpi-icon {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 0.7rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+}
+
+/* ==========================================================================
+   Tablas responsivas y badges de estado
+   ========================================================================== */
+
+.app-table-wrapper {
+    background-color: var(--app-surface);
+    border: 1px solid var(--app-border);
+    border-radius: 0.85rem;
+    overflow: hidden;
+    box-shadow: var(--app-shadow-sm);
+}
+
+.app-table {
+    margin-bottom: 0;
+    vertical-align: middle;
+}
+
+.app-table thead th {
+    background-color: var(--table-head-bg);
+    color: var(--table-head-color);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-weight: 700;
+    border-bottom: 1px solid var(--app-border);
+    padding: 0.85rem 0.9rem;
+    white-space: nowrap;
+}
+
+.app-table tbody td {
+    padding: 0.8rem 0.9rem;
+    border-color: var(--app-border);
+}
+
+.app-table tbody tr:hover {
+    background-color: var(--table-hover-bg);
+}
+
+.plate-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-family: var(--bs-font-monospace);
+    font-weight: 600;
+    font-size: 0.82rem;
+    padding: 0.25rem 0.55rem;
+    border-radius: 0.4rem;
+    background-color: var(--app-surface-subtle);
+    border: 1px solid var(--app-border);
+    letter-spacing: 0.05em;
+}
+
+.status-badge {
+    font-weight: 600;
+    font-size: 0.76rem;
+    padding: 0.35rem 0.65rem;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+/* ==========================================================================
+   Formularios, filtros y validación
+   ========================================================================== */
+
+.filter-panel {
+    background-color: var(--app-surface);
+    border: 1px solid var(--app-border);
+    border-radius: 0.85rem;
+    padding: 1.1rem 1.25rem;
+    box-shadow: var(--app-shadow-sm);
+}
+
+.form-control,
+.form-select {
+    border-color: var(--app-border);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--brand-primary);
+    box-shadow: 0 0 0 0.2rem rgba(var(--bs-primary-rgb), 0.18);
+}
+
+.required-asterisk {
+    color: var(--bs-danger);
+    font-weight: 700;
+    margin-left: 2px;
+}
+
+/* ==========================================================================
+   Modales, alertas, paginación y footer
+   ========================================================================== */
+
+.app-modal {
+    background-color: var(--app-surface);
+    border-radius: 1rem;
+}
+
+.modal-icon-danger {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 0.6rem;
+    background-color: rgba(220, 53, 69, 0.14);
+    color: var(--bs-danger);
+    font-size: 1.1rem;
+}
+
+.delete-target-box {
+    background-color: var(--app-surface-subtle);
+    border: 1px dashed var(--app-border);
+}
+
+.app-alert {
+    border-radius: 0.75rem;
+}
+
+.pagination .page-link {
+    border-color: var(--app-border);
+    color: var(--bs-body-color);
+    background-color: var(--app-surface);
+}
+
+.pagination .page-item.active .page-link {
+    background-color: var(--brand-primary);
+    border-color: var(--brand-primary);
+    color: #ffffff;
+}
+
+.app-footer {
+    background-color: var(--app-surface);
+    border-color: var(--app-border) !important;
+}
+
+/* Ajustes responsivos */
+@media (max-width: 991.98px) {
+    .nav-utility-bar {
+        border-color: var(--app-border) !important;
+        margin-top: 0.5rem;
+        justify-content: space-between;
+    }
+}
